@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data Directory
+data/
+input/
+
+# Model weights and binary checkpoint files
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.safetensors.bak
+*.ckpt
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+.kaggle/
+kaggle.json
+.netrc
+.git-credentials
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Caches and test runners
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# External Notebooks artifacts (retain README.md)
+notebooks/external/*
+!notebooks/external/README.md
+
+# Large archives and tarballs
+*.zip
+*.tgz
+*.tar.gz
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Operating System files
+.DS_Store
+Thumbs.db
