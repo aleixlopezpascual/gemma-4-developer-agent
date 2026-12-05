@@ -11,6 +11,8 @@ Kaggle's submission window closed on December 2, 2026 at 23:59 UTC. On December 
 
 Kaggle used EXP-011 for the team's ranked score. The checked-in [submission template](../submission_template/agent.yaml) packages that configuration. See the [competition retrospective](COMPETITION_RETROSPECTIVE.md) for the verified comparisons and the [experiment ledger](../EXPERIMENTS.md) for the early runs.
 
+For future competitions, see the [final submission selection playbook](FINAL_SUBMISSION_SELECTION.md).
+
 ---
 
 ## 2. The Mathematics & Hardware Realities of SWE-Gemma on Kaggle
