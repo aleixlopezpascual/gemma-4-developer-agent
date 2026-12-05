@@ -1,27 +1,15 @@
-# Competition Master Handover & Technical Intelligence Ledger
+# Gemma 4 Developer Agent competition handover
 
-**Competition:** [Google - The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent)  
-**Host:** Google DeepMind / Google LLC  
-**Total Prize Pool:** **$110,000 USD** ($65,000 Main Track + $35,000 Paper Track + $10,000 Small Model Bonus)  
-**Repository:** [https://github.com/aleixlopezpascual/gemma-4-developer-agent](https://github.com/aleixlopezpascual/gemma-4-developer-agent)  
-**Current Active Standing:** **Score: 0.1724 (10 / 58 tasks)** | **Rank: 2,933 / 6,067**  
-**Last Updated:** November 20, 2026  
+## 1. Competition result
 
----
+Kaggle's submission window closed on December 2, 2026 at 23:59 UTC. On December 5, the official private leaderboard placed the team **1,093rd of 7,142** with a **0.17 Resolution Rate**. [Kaggle private leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard?tab=private)
 
-## 1. Executive Summary & Current Standings
+| Selected entry | Public score | Private score |
+| --- | ---: | ---: |
+| EXP-011 · Six scalar tools, 28-call budget | 0.13 | **0.17** |
+| EXP-005 · Task pinning, 40-call budget | 0.17 | 0.12 |
 
-This repository contains the complete autonomous development, evaluation, and submission infrastructure for the Kaggle **Gemma 4 Developer Agent** competition. 
-
-### Current Milestone & Performance
-- **Peak Official Public Score:** **`0.1724`** (10 / 58 hidden public tasks resolved hermetically).
-- **Leaderboard Standing:** **Rank 2,933 out of 6,067 teams** (advancing over 1,260 positions from our initial baseline).
-- **Proximity to Medals:**
-  - **3 tasks** away from the **0.22 tier** (Top 100 teams / Bronze zone).
-  - **4 tasks** away from the **0.24 tier** (Top 14 teams / Gold-Silver boundary).
-  - Only **1 team** on the entire global leaderboard has scored higher than 0.24 (#1 Yurnero at `0.29` / 17 tasks).
-- **Active Submission Quota:** 1 daily submission available right now.
-- **Protocol:** Strict human-in-the-loop greenlight gate enforced—no submission is ever sent to Kaggle without explicit user authorization.
+Kaggle used EXP-011 for the team's ranked score. The checked-in [submission template](../submission_template/agent.yaml) packages that configuration. See the [competition retrospective](COMPETITION_RETROSPECTIVE.md) for the verified comparisons and the [experiment ledger](../EXPERIMENTS.md) for the early runs.
 
 ---
 
@@ -44,14 +32,14 @@ This repository contains the complete autonomous development, evaluation, and su
 
 ---
 
-## 3. Master Chronological Experiment Ledger
+## 3. Early experiment ledger through November 20
 
 | Exp ID | Date | Commit | Ref | Caps (Calls/Min) | Public LB | Status | Decision | Key Finding |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`EXP-000`** | 2026-11-10 | `init` | — | Local | — | Pass | **BASELINE** | Verified 127/129 local tasks solve cleanly with gold patches (0.9845 ceiling). |
 | **`EXP-001`** | 2026-11-10 | `init` | — | 50 / 30m | — | Ready | **EXPLORE** | Scaffolded initial starter kit and schema verification suite. |
 | **`EXP-002`** | 2026-11-10 | `9d61e48` | `58203052` | 28 / 8m | *Timeout* | Error | **DIAGNOSED** | Calling `get_code_subgraph` triggered vLLM graph-tool parser reliability issue. |
-| **`EXP-003`** | 2026-11-12 | `f973652` | `58268879`<br>`58288502`<br>`58324906` | 28 / 8m | **0.00** | Failed | **REJECT** | Triple-backtick code fences in `system.md` broke tool-call parser; pruning tools broke registry. |
+| **`EXP-003`** | 2026-11-12 | `f973652` | `58268879`<br>`58288502`<br>`58324906` | 28 / 8m | **0.00** | Failed | **REJECT** | The prompt and tool registry changed together, so the cause of the zero scores remained unclear. |
 | **`EXP-004`** | 2026-11-16 | `3bd8ae7` | `58426022` | 28 / 8m | **0.1379** (8/58) | Complete | **BASELINE** | Re-aligned with byte-for-byte public 0.24 baseline. Broke out of 0.00 trap. Turn-15 amnesia noted. |
 | **`EXP-005`** | 2026-11-17 | `9c4bea2` | `58464052` | 40 / 8m | **0.1724** (10/58) | Complete | **PROMOTE** | Pinned `{problem_description}` and expanded to 40 calls. Rank jumped 1260 places to **2933**. |
 | **`EXP-006`** | 2026-11-18 | `df20d5b` | `58518430` | 40 / 8m | *Timeout* | Error | **REJECT** | Adding `/tmp/repro.py` loops caused prolonged per-task debugging, exceeding 12h global limit. |
@@ -61,14 +49,8 @@ This repository contains the complete autonomous development, evaluation, and su
 
 ## 4. Comprehensive Root-Cause Analysis: What Works vs. What Fails
 
-### 4.1. What Causes Immediate Disqualification or 0.00 Scores?
-1. **Markdown Code Blocks in System Prompt (The Tokenizer Trap):**
-   - Injecting triple-backtick code fences (e.g. ` ```bash python3 << 'EOF'...``` `) into `prompts/system.md` confuses Gemma 4's chat template. The model begins outputting conversational markdown responses instead of structured `<|tool_call|>` tags, resulting in zero submitted patches and an immediate 0.00 score.
-2. **Pruning Tools from `agent.yaml` (Tool Registry Mismatch):**
-   - Removing the 3 graph tools (`get_code_subgraph`, `get_code_neighbors`, `search_similar_code`) from `agent.yaml` causes an internal schema mismatch with `swegemma`'s declared tool environment.
-   - **Correct Rule:** All 9 tools must remain declared in `agent.yaml`. Tool avoidance is enforced strictly via the system prompt (`"Never use search_similar_code..."`).
-3. **Modifying Test Files or Test Runners:**
-   - Any diff touching `tests/`, `test_*.py`, `pytest.ini`, or `conftest.py` is forcefully stripped by the competition evaluator or invalidates the evaluation container.
+### 4.1. Early zero-score runs
+EXP-003 changed prompt formatting and the tool registry together and returned 0.00 across three submissions. EXP-011 later compiled with six scalar tools and returned 0.17 privately. The verifier strips changes to protected tests and runner files. [Competition evaluation](EVALUATION.md)
 
 ### 4.2. What Causes 12-Hour Evaluation Timeouts?
 1. **Graph-tool parser reliability:**
@@ -116,7 +98,7 @@ gemma-4-developer-agent/
 │   ├── models.py                        # Declarative ADK Pydantic schemas (AgentConfig, EvalBudgetConfig)
 │   └── utils.py                         # Test-file diff sanitization, patch stats, zip packager
 ├── submission_template/                 # Validated configuration bundle for submission.zip
-│   ├── agent.yaml                       # Root agent schema with 9 declared tools
+│   ├── agent.yaml                       # Root agent schema with six scalar tools
 │   ├── eval_config.yaml                 # Execution budgets (time, calls, command timeout)
 │   ├── configs/sampling.yaml            # Sampling parameters (temp, top_p, thinking budget)
 │   └── prompts/system.md                # System prompt with task pinning & anti-patterns
@@ -132,7 +114,7 @@ gemma-4-developer-agent/
   ```bash
   python3 -m pytest tests/ -v
   ```
-- **Run Local Offline Evaluator (Gold Benchmark Ceiling):**
+- **Check reference patch presence:**
   ```bash
   python3 scripts/eval_agent.py --gold
   ```
@@ -151,9 +133,9 @@ gemma-4-developer-agent/
 
 ---
 
-## 6. The Winning Architecture Blueprint
+## 6. Historical EXP-005 configuration
 
-For future iterations or final submissions, the optimal configuration that maximizes solve rate while guaranteeing sub-12h completion is:
+These examples illustrate the 40-call, nine-tool design used by EXP-005. The checked-in EXP-011 template uses six scalar tools and a 28-call budget.
 
 ### `submission_template/agent.yaml`
 ```yaml
@@ -252,10 +234,8 @@ Aim to understand, resolve, and submit the fix in the minimum number of tool cal
 
 1. **Strict Greenlight Mandate:**
    Never submit to Kaggle without explicit user authorization after presenting exact diffs and rationale.
-2. **Never Inject Markdown Code Blocks into `system.md`:**
-   Any triple-backtick markdown blocks inside system instructions disrupt Gemma 4's `<|tool_call|>` parser, causing 0.00 scores.
-3. **Never Omit Declared Tools from `agent.yaml`:**
-   All 9 competition tools must remain declared to satisfy the harness registry; suppress tools strictly via negative prompting.
+2. **Isolate prompt changes.** Compare prompt formatting and tool selection separately on the same tasks.
+3. **Use the six scalar tools in the released template.** See [the tool standard](../AGENTS.md).
 4. **Never Add Complex Reproduction Loops (`/tmp/repro.py`):**
    Forcing the agent to write test scripts from scratch creates long debugging loops that exceed Kaggle's 12-hour global limit across 120 hidden tasks.
 5. **Preserve Task Pinning (`{problem_description}`):**

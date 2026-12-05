@@ -3,12 +3,14 @@
 Autonomous software engineering agents powered by Google's **Gemma 4** open models for the Kaggle **Gemma 4 Developer Agent Competition**.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![Competition: Kaggle](https://img.shields.io/badge/Kaggle-Gemma%204%20Developer%20Agent-20BEFF.svg)](https://www.kaggle.com/competitions/gemma-4-developer-agent)
 
 ---
 
 ## 1. Competition Overview
+
+Submissions closed on December 2, 2026 at 23:59 UTC. The [competition handover](docs/HANDOVER.md) records the selected entries and the verified private standing. The [retrospective](docs/COMPETITION_RETROSPECTIVE.md) compares our results with the published solutions.
 
 - **Host:** Google DeepMind / Google LLC
 - **Competition URL:** [https://www.kaggle.com/competitions/gemma-4-developer-agent](https://www.kaggle.com/competitions/gemma-4-developer-agent)
@@ -113,3 +115,7 @@ Run `python3 scripts/build_submission_nb.py` to rebuild the notebook from the tr
 3. **Declarative YAML Only:** Submissions are compiled via `adk-submission` without executing arbitrary competitor Python code.
 4. **Template Tool Set:** The submission uses `run_command`, `submit_patch`, `get_status`, `read_file`, `edit_file`, and `write_file`.
 5. **Anti-Tampering:** Any diff edits touching protected test files (`test_*.py`, `tests/`) or runner configurations (`conftest.py`, `pytest.ini`, `pyproject.toml`) are forcefully stripped before grading.
+
+## License
+
+The original code and documentation in this repository are licensed under [Apache License 2.0](LICENSE). Gemma model weights, Kaggle datasets, and linked third-party materials are governed by their respective terms.
