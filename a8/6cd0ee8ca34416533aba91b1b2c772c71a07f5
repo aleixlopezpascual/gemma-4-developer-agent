@@ -1,0 +1,25 @@
+LICENSE
+  s_438a1386b52516::t_d7954bab0c3359 1-202
+README.md
+  s_438a1386b52516::t_733eedf7dcd0b5 13
+  s_438a1386b52516::t_d7954bab0c3359 6,14,118-121
+docs/HANDOVER.md
+  s_438a1386b52516::t_d7954bab0c3359 1,3,7-10,12,35,52-53,101,117,136,237-238
+  s_438a1386b52516::t_733eedf7dcd0b5 5,42,138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a86cd0ee8ca34416533aba91b1b2c772c71a07f5",
+  "prompts": {},
+  "sessions": {
+    "s_438a1386b52516": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20080-69a5-7690-b2b3-0347f1a33466",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "aleixlopezpascual <45074064+aleixlopezpascual@users.noreply.github.com>"
+    }
+  }
+}
